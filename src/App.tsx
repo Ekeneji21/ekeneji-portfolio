@@ -86,13 +86,13 @@ type Theme = 'light' | 'dark'
 
 function useTheme() {
   const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
   )
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     try {
-      localStorage.setItem('theme', theme)
+      localStorage.setItem('theme-v2', theme)
     } catch {
       // Storage can be unavailable (private mode); the theme still applies.
     }
