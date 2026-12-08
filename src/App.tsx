@@ -14,7 +14,10 @@ import {
   projectFilters,
   projects,
   remoteNotes,
-  roles,
+  roboticsFacts,
+  roboticsSkills,
+  robots,
+  roleGroups,
   sampleChat,
   servicePrinciples,
   skills,
@@ -97,6 +100,14 @@ const iconPaths: Record<IconName, ReactNode> = {
     </>
   ),
   moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />,
+  cpu: (
+    <>
+      <rect height="12" rx="2" width="12" x="6" y="6" />
+      <rect height="4" width="4" x="10" y="10" />
+      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+    </>
+  ),
+  plug: <path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0ZM12 17v5" />,
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />
@@ -355,12 +366,11 @@ function App() {
                 <span className="sr-only">{heroRoles.join(', ')}</span>
               </p>
               <p className="hero-intro">
-                I help people get back to work: troubleshooting Windows and
-                Microsoft 365, sorting out accounts, networks and devices, and
-                explaining every fix in plain language. I&apos;m also a
-                software engineering student who builds and deploys full stack
-                web apps, supporting teams remotely from Harare across UK and
-                European hours.
+                I build and ship full stack software: a telemedicine platform,
+                an HR and payroll system in production, and the platform behind
+                a robotics academy, with AI where it helps. I bring the same
+                care to IT support and client services, working remotely from
+                Harare across UK and European hours.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">
@@ -394,8 +404,8 @@ function App() {
                 />
                 <div aria-hidden="true" className="portrait-shade" />
                 <div className="portrait-caption">
-                  <span>IT SUPPORT · CLIENT SERVICES · SOFTWARE ENGINEERING</span>
-                  <strong>Calm, clear fixes that get people back to work.</strong>
+                  <span>SOFTWARE ENGINEERING · AI · ROBOTICS · IT SUPPORT</span>
+                  <strong>I build software people rely on, and support the people using it.</strong>
                 </div>
               </div>
               <div className="float-card float-clock">
@@ -411,10 +421,10 @@ function App() {
                 </div>
               </div>
               <div aria-hidden="true" className="float-card float-ticket">
-                <span className="float-label">EXAMPLE TICKET · #2048</span>
-                <strong>Outlook won’t sync</strong>
+                <span className="float-label">LATEST BUILD</span>
+                <strong>MediCrest &amp; MediFind</strong>
                 <span className="badge-success">
-                  <Icon name="check" /> Resolved
+                  <Icon name="check" /> Live
                 </span>
               </div>
             </div>
@@ -436,29 +446,29 @@ function App() {
             <div className="section-head" data-reveal>
               <p className="eyebrow">01 · About</p>
               <h2 id="about-title">
-                Technical depth, <span className="muted-heading">human patience.</span>
+                Software engineer first, <span className="muted-heading">with human patience.</span>
               </h2>
             </div>
             <div className="about-grid">
               <div className="about-copy" data-reveal>
                 <p>
                   I&apos;m a Year 3 Software Engineering student at the
-                  University of Zimbabwe with hands-on IT support experience:
-                  troubleshooting workplace systems, supporting users and
-                  configuring networks, alongside building and deploying web
-                  applications.
+                  University of Zimbabwe who ships real products. Through
+                  Crestline Systems I&apos;ve built MediCrest (telemedicine and
+                  an online pharmacy), Crestline SmartHR (HR and payroll, live
+                  in production) and websites for businesses across Zimbabwe.
                 </p>
                 <p>
-                  That mix means I can follow a problem past the surface, from
-                  a user&apos;s screen to the network, the account or the app
-                  behind it, and still explain the fix without jargon. I treat
-                  every request as a person who needs to get back to work, not
-                  just a ticket number, and I write things down so the next
-                  person doesn&apos;t start from zero.
+                  I also work with robotics at AfriGenius STEM Academy, where
+                  learners build Arduino robots, and I built the academy&apos;s
+                  platform. Alongside that I have hands-on IT support
+                  experience, so I can follow a problem from a user&apos;s
+                  screen to the network, the account or the code behind it,
+                  and explain the fix without jargon.
                 </p>
                 <div className="about-links">
-                  <a className="text-link" href="#contact">
-                    Talk to me about your support team <Icon name="arrow" />
+                  <a className="text-link" href="#projects">
+                    See what I&apos;ve built <Icon name="arrow" />
                   </a>
                   <a className="text-link" href={contact.linkedin} rel="noreferrer" target="_blank">
                     View my LinkedIn <Icon name="arrow" />
@@ -475,200 +485,14 @@ function App() {
                   <dd>UZ</dd>
                 </div>
                 <div>
-                  <dt>Harare time zone</dt>
-                  <dd>UTC+2</dd>
-                </div>
-                <div>
                   <dt>Shipped projects</dt>
                   <dd>{projects.length}</dd>
                 </div>
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="services-title" className="section section-tinted" id="services">
-          <div className="container">
-            <div className="section-head section-head-split" data-reveal>
-              <div>
-                <p className="eyebrow">02 · Services</p>
-                <h2 id="services-title">
-                  Four strengths, <span className="muted-heading">one goal.</span>
-                </h2>
-              </div>
-              <p>
-                Whether it&apos;s the first reply on the help desk, a hands-on
-                fix, keeping a client happy or building the app itself, the aim
-                is the same: technology that works for the people using it.
-              </p>
-            </div>
-            <div className="pillar-grid">
-              {pillars.map((pillar) => (
-                <article className="card pillar-card" data-reveal key={pillar.title}>
-                  <span className="pillar-icon">
-                    <Icon name={pillar.icon} />
-                  </span>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.summary}</p>
-                  <ul className="check-list">
-                    {pillar.points.map((point) => (
-                      <li key={point}>
-                        <Icon name="check" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-
-            <h3 className="subhead" data-reveal>
-              The tickets I&apos;m ready for
-            </h3>
-            <div className="support-grid">
-              {supportAreas.map((area) => (
-                <article className="card support-card" data-reveal key={area.code}>
-                  <span className="chip">{area.code}</span>
-                  <h4>{area.title}</h4>
-                  <p>{area.description}</p>
-                  <ul aria-label={`${area.title} tools`} className="tag-list">
-                    {area.tools.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="client-title" className="section" id="client-care">
-          <div className="container client-grid">
-            <div data-reveal>
-              <p className="eyebrow">03 · Client care</p>
-              <h2 id="client-title">
-                Great support <span className="muted-heading">feels human.</span>
-              </h2>
-              <p className="lede">
-                The technical fix is only half the job. People remember how
-                you made them feel when they were stuck, so this is how I look
-                after every client and colleague.
-              </p>
-              <ol className="principles">
-                {servicePrinciples.map((principle, index) => (
-                  <li key={principle.title}>
-                    <span className="principle-number">{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{principle.title}</h3>
-                      <p>{principle.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <figure className="chat-card" data-reveal>
-              <div className="chat-header">
-                <span className="chat-avatar">EG</span>
                 <div>
-                  <strong>Ekeneji · IT Support</strong>
-                  <span>
-                    <span className="status-dot" /> Online
-                  </span>
+                  <dt>Robots built in the lab</dt>
+                  <dd>{robots.length}+</dd>
                 </div>
-              </div>
-              <ul className="chat-body">
-                {sampleChat.map((message, index) => (
-                  <li
-                    className={`chat-message chat-${message.from}`}
-                    key={message.text}
-                    style={{ '--i': index } as CSSProperties}
-                  >
-                    {message.from === 'system' && <Icon name="check" />}
-                    {message.text}
-                  </li>
-                ))}
-              </ul>
-              <figcaption>A sample conversation showing how I handle an urgent ticket.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section aria-labelledby="approach-title" className="section section-tinted" id="approach">
-          <div className="container">
-            <div className="section-head section-head-split" data-reveal>
-              <div>
-                <p className="eyebrow">04 · Approach</p>
-                <h2 id="approach-title">
-                  Every ticket, <span className="muted-heading">start to finish.</span>
-                </h2>
-              </div>
-              <p>
-                A consistent process keeps users informed, avoids repeat issues
-                and makes handovers painless for the rest of the team.
-              </p>
-            </div>
-            <ol className="ticket-flow" data-reveal>
-              {ticketSteps.map((step, index) => (
-                <li key={step.title}>
-                  <span className="step-badge">{index + 1}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="remote-panel" data-reveal>
-              <div className="remote-clock">
-                <p className="eyebrow eyebrow-light">Built for remote teams</p>
-                <span className="clock-time">{clock.time}</span>
-                <span className="clock-zone">Harare · CAT (UTC+2) · {clock.relative}</span>
-                <span className="clock-overlap">
-                  Full working-day overlap with UK &amp; European business hours.
-                </span>
-              </div>
-              <dl className="remote-notes">
-                {remoteNotes.map((note) => (
-                  <div key={note.label}>
-                    <dt>{note.label}</dt>
-                    <dd>
-                      <strong>{note.value}</strong>
-                      <span>{note.detail}</span>
-                    </dd>
-                  </div>
-                ))}
               </dl>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="skills-title" className="section" id="skills">
-          <div className="container">
-            <div className="section-head section-head-split" data-reveal>
-              <div>
-                <p className="eyebrow">05 · Toolkit</p>
-                <h2 id="skills-title">
-                  Skills I bring <span className="muted-heading">to the desk.</span>
-                </h2>
-              </div>
-              <p>
-                Support and people skills, plus real software engineering:
-                I can build applications as well as fix the ones people rely
-                on.
-              </p>
-            </div>
-            <div className="skills-grid">
-              {skills.map((group) => (
-                <article className="card skill-card" data-reveal key={group.title}>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                  <ul className="tag-list">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
             </div>
           </div>
         </section>
@@ -678,15 +502,15 @@ function App() {
           <div className="container">
             <div className="section-head section-head-split" data-reveal>
               <div>
-                <p className="eyebrow eyebrow-light">06 · Engineering &amp; AI</p>
+                <p className="eyebrow eyebrow-light">02 · Engineering &amp; AI</p>
                 <h2 id="engineering-title">
                   I build apps, <span className="gradient-text">and make them smarter.</span>
                 </h2>
               </div>
               <p>
-                Alongside support, I design, build and deploy full stack
-                applications, including AI features that help people make
-                faster, safer decisions.
+                I design, build and deploy full stack applications end to end,
+                including AI features that help people make faster, safer
+                decisions, and the hardware side when a project needs it.
               </p>
             </div>
 
@@ -761,15 +585,16 @@ function App() {
           <div className="container">
             <div className="section-head section-head-split" data-reveal>
               <div>
-                <p className="eyebrow">07 · Projects</p>
+                <p className="eyebrow">03 · Projects</p>
                 <h2 id="projects-title">
-                  Systems I&apos;ve built, <span className="muted-heading">so I know how they break.</span>
+                  Software I&apos;ve shipped, <span className="muted-heading">and still look after.</span>
                 </h2>
               </div>
               <p>
-                Building and deploying these taught me how accounts,
-                databases, APIs and hosting fit together, which is exactly
-                what you need when something stops working.
+                From a telemedicine platform and an HR system in production to
+                client websites. Building and running these taught me how
+                accounts, databases, APIs and hosting fit together, and how
+                they break.
               </p>
             </div>
             <div aria-label="Filter projects" className="filter-bar" role="group">
@@ -837,10 +662,268 @@ function App() {
           </div>
         </section>
 
-        <section aria-labelledby="experience-title" className="section" id="experience">
+        <section aria-labelledby="robotics-title" className="section" id="robotics">
+          <div className="container">
+            <div className="section-head section-head-split" data-reveal>
+              <div>
+                <p className="eyebrow">04 · Robotics</p>
+                <h2 id="robotics-title">
+                  I build robots, <span className="muted-heading">and teach others to.</span>
+                </h2>
+              </div>
+              <p>
+                Arduino and ESP32 builds with sensors, servos and motor
+                drivers, written in C/C++. At AfriGenius STEM Academy I coach
+                learners through the same builds, on a learning platform I
+                built for them.
+              </p>
+            </div>
+            <div className="robotics-layout">
+              <div className="robot-grid">
+                {robots.map((robot) => (
+                  <article className="card robot-card" data-reveal key={robot.title}>
+                    <div className="robot-media">
+                      {robot.image ? (
+                        <img alt={robot.imageAlt ?? robot.title} loading="lazy" src={robot.image} />
+                      ) : (
+                        <div aria-label={`LCD reading: ${robot.lcd?.join(', ')}`} className="robot-lcd" role="img">
+                          <span>{robot.lcd?.[0]}</span>
+                          <span>{robot.lcd?.[1]}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="robot-content">
+                      <h3>{robot.title}</h3>
+                      <p>{robot.description}</p>
+                      <ul aria-label={`${robot.title} parts`} className="tag-list">
+                        {robot.tech.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <aside className="robotics-panel" data-reveal>
+                <span className="pillar-icon">
+                  <Icon name="cpu" />
+                </span>
+                <h3>AfriGenius STEM Academy</h3>
+                <p>
+                  Robotics and coding programmes for young learners, from a
+                  first gamepad car to competition robots.
+                </p>
+                <dl className="robotics-facts">
+                  {roboticsFacts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul aria-label="Robotics skills" className="tag-list">
+                  {roboticsSkills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+                <a className="text-link" href="https://afrigenus.vercel.app" rel="noreferrer" target="_blank">
+                  Visit the academy platform <Icon name="arrow" />
+                </a>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="services-title" className="section section-tinted" id="services">
+          <div className="container">
+            <div className="section-head section-head-split" data-reveal>
+              <div>
+                <p className="eyebrow">05 · IT support &amp; services</p>
+                <h2 id="services-title">
+                  Beyond the code, <span className="muted-heading">I keep people working.</span>
+                </h2>
+              </div>
+              <p>
+                Whether it&apos;s the first reply on the help desk, a hands-on
+                fix, keeping a client happy or building the app itself, the aim
+                is the same: technology that works for the people using it.
+              </p>
+            </div>
+            <div className="pillar-grid">
+              {pillars.map((pillar) => (
+                <article className="card pillar-card" data-reveal key={pillar.title}>
+                  <span className="pillar-icon">
+                    <Icon name={pillar.icon} />
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.summary}</p>
+                  <ul className="check-list">
+                    {pillar.points.map((point) => (
+                      <li key={point}>
+                        <Icon name="check" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            <h3 className="subhead" data-reveal>
+              The tickets I&apos;m ready for
+            </h3>
+            <div className="support-grid">
+              {supportAreas.map((area) => (
+                <article className="card support-card" data-reveal key={area.code}>
+                  <span className="chip">{area.code}</span>
+                  <h4>{area.title}</h4>
+                  <p>{area.description}</p>
+                  <ul aria-label={`${area.title} tools`} className="tag-list">
+                    {area.tools.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="client-title" className="section" id="client-care">
+          <div className="container client-grid">
+            <div data-reveal>
+              <p className="eyebrow">06 · Client care</p>
+              <h2 id="client-title">
+                Great support <span className="muted-heading">feels human.</span>
+              </h2>
+              <p className="lede">
+                The technical fix is only half the job. People remember how
+                you made them feel when they were stuck, so this is how I look
+                after every client and colleague.
+              </p>
+              <ol className="principles">
+                {servicePrinciples.map((principle, index) => (
+                  <li key={principle.title}>
+                    <span className="principle-number">{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{principle.title}</h3>
+                      <p>{principle.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <figure className="chat-card" data-reveal>
+              <div className="chat-header">
+                <span className="chat-avatar">EG</span>
+                <div>
+                  <strong>Ekeneji · IT Support</strong>
+                  <span>
+                    <span className="status-dot" /> Online
+                  </span>
+                </div>
+              </div>
+              <ul className="chat-body">
+                {sampleChat.map((message, index) => (
+                  <li
+                    className={`chat-message chat-${message.from}`}
+                    key={message.text}
+                    style={{ '--i': index } as CSSProperties}
+                  >
+                    {message.from === 'system' && <Icon name="check" />}
+                    {message.text}
+                  </li>
+                ))}
+              </ul>
+              <figcaption>A sample conversation showing how I handle an urgent ticket.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="approach-title" className="section section-tinted" id="approach">
+          <div className="container">
+            <div className="section-head section-head-split" data-reveal>
+              <div>
+                <p className="eyebrow">07 · Approach</p>
+                <h2 id="approach-title">
+                  Every ticket, <span className="muted-heading">start to finish.</span>
+                </h2>
+              </div>
+              <p>
+                A consistent process keeps users informed, avoids repeat issues
+                and makes handovers painless for the rest of the team.
+              </p>
+            </div>
+            <ol className="ticket-flow" data-reveal>
+              {ticketSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="step-badge">{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="remote-panel" data-reveal>
+              <div className="remote-clock">
+                <p className="eyebrow eyebrow-light">Built for remote teams</p>
+                <span className="clock-time">{clock.time}</span>
+                <span className="clock-zone">Harare · CAT (UTC+2) · {clock.relative}</span>
+                <span className="clock-overlap">
+                  Full working-day overlap with UK &amp; European business hours.
+                </span>
+              </div>
+              <dl className="remote-notes">
+                {remoteNotes.map((note) => (
+                  <div key={note.label}>
+                    <dt>{note.label}</dt>
+                    <dd>
+                      <strong>{note.value}</strong>
+                      <span>{note.detail}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="skills-title" className="section" id="skills">
+          <div className="container">
+            <div className="section-head section-head-split" data-reveal>
+              <div>
+                <p className="eyebrow">08 · Toolkit</p>
+                <h2 id="skills-title">
+                  Skills I bring <span className="muted-heading">to your team.</span>
+                </h2>
+              </div>
+              <p>
+                Software engineering first, with robotics, support and people
+                skills alongside: I can build applications as well as fix the
+                ones people rely on.
+              </p>
+            </div>
+            <div className="skills-grid">
+              {skills.map((group) => (
+                <article className="card skill-card" data-reveal key={group.title}>
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
+                  <ul className="tag-list">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="experience-title" className="section section-tinted" id="experience">
           <div className="container experience-grid">
             <div data-reveal>
-              <p className="eyebrow">08 · Background</p>
+              <p className="eyebrow">09 · Background</p>
               <h2 id="experience-title">
                 Learning by <span className="muted-heading">fixing and building.</span>
               </h2>
@@ -850,6 +933,24 @@ function App() {
               </p>
             </div>
             <ol className="timeline" data-reveal>
+              <li>
+                <span className="timeline-date">Crestline Systems</span>
+                <h3>Founder &amp; software developer</h3>
+                <p>
+                  Building and running MediCrest, Crestline SmartHR (in
+                  production) and websites for businesses such as New Dream
+                  Glass and ARGOM Group.
+                </p>
+              </li>
+              <li>
+                <span className="timeline-date">AfriGenius STEM Academy</span>
+                <h3>Robotics &amp; coding</h3>
+                <p>
+                  Coaching learners through Arduino robot builds and
+                  competitions, and building the academy&apos;s learning
+                  platform.
+                </p>
+              </li>
               <li>
                 <span className="timeline-date">Practical experience</span>
                 <h3>IT support &amp; systems</h3>
@@ -882,26 +983,34 @@ function App() {
           </div>
         </section>
 
-        <section aria-labelledby="roles-title" className="section section-tinted" id="roles">
+        <section aria-labelledby="roles-title" className="section" id="roles">
           <div className="container roles-grid">
             <div data-reveal>
-              <p className="eyebrow">09 · Where I fit</p>
+              <p className="eyebrow">10 · Where I fit</p>
               <h2 id="roles-title">
-                Roles I&apos;m <span className="muted-heading">looking for.</span>
+                Remote roles I&apos;m <span className="muted-heading">looking for.</span>
               </h2>
               <p className="lede">
-                Remote, full-time, part-time or contract. I&apos;m happy to
-                start on first-line support and grow with your team.
+                Remote, full-time, part-time or contract. Software engineering
+                first, and I&apos;m just as happy in IT support, client
+                services or teaching robotics.
               </p>
             </div>
-            <ul className="role-list" data-reveal>
-              {roles.map((role) => (
-                <li key={role}>
-                  <Icon name="check" />
-                  {role}
-                </li>
+            <div className="role-groups">
+              {roleGroups.map((group) => (
+                <div className="role-group" data-reveal key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul className="role-list">
+                    {group.roles.map((role) => (
+                      <li key={role}>
+                        <Icon name="check" />
+                        {role}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
@@ -911,12 +1020,12 @@ function App() {
               <div className="contact-copy">
                 <p className="eyebrow eyebrow-light">Let&apos;s connect</p>
                 <h2 id="contact-title">
-                  Need someone reliable on <span className="gradient-text">your help desk?</span>
+                  Need someone who can <span className="gradient-text">build it and support it?</span>
                 </h2>
                 <p>
-                  I&apos;m open to remote help desk, IT support, technical
-                  support and client services roles, as well as freelance
-                  projects.
+                  I&apos;m open to remote software engineering roles, as well
+                  as help desk, IT support, client services and robotics
+                  teaching roles, and freelance projects.
                 </p>
                 <ul className="contact-methods">
                   <li>

@@ -14,6 +14,7 @@ export type Project = {
   image?: string
   imageAlt?: string
   ai?: boolean
+  featured?: boolean
 }
 
 export type ProjectFilter = 'all' | ProjectCategory | 'ai'
@@ -26,11 +27,13 @@ export type IconName =
   | 'cloud'
   | 'code'
   | 'copy'
+  | 'cpu'
   | 'database'
   | 'headset'
   | 'monitor'
   | 'moon'
   | 'phone'
+  | 'plug'
   | 'shield'
   | 'sparkles'
   | 'sun'
@@ -47,43 +50,44 @@ export const contact = {
 
 export const navLinks = [
   { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'client-care', label: 'Client care' },
-  { id: 'skills', label: 'Toolkit' },
-  { id: 'engineering', label: 'Engineering & AI' },
+  { id: 'engineering', label: 'Engineering' },
   { id: 'projects', label: 'Projects' },
+  { id: 'robotics', label: 'Robotics' },
+  { id: 'services', label: 'IT support' },
+  { id: 'roles', label: 'Roles' },
 ]
 
 export const heroRoles = [
-  'help desk analyst',
-  'IT support technician',
-  'client services specialist',
+  'software engineer',
   'full stack developer',
+  'IT support technician',
+  'help desk analyst',
+  'client services specialist',
 ]
 
 export const heroHighlights = [
-  { title: 'Help desk', detail: 'Windows · M365 · AD' },
-  { title: 'Client-first', detail: 'Plain-language support' },
-  { title: 'UTC+2', detail: 'Full UK & EU overlap' },
+  { title: 'Software engineer', detail: 'React · Node · Django · Next.js' },
+  { title: 'AI & robotics', detail: 'Gemini API · Arduino · ESP32' },
+  { title: 'IT support', detail: 'Help desk · M365 · UTC+2' },
 ]
 
 export const tools = [
+  'React & TypeScript',
+  'Next.js',
+  'Node.js',
+  'Django',
+  'PostgreSQL',
+  'Supabase',
+  'AI integration',
+  'Arduino & ESP32',
   'Microsoft 365',
   'Windows 10 / 11',
   'Active Directory',
   'Microsoft Teams',
-  'Outlook',
-  'SharePoint',
   'Ubuntu Linux',
   'Remote desktop',
   'TCP/IP & LAN',
-  'Printers',
   'Backup & recovery',
-  'Antivirus tools',
-  'React & TypeScript',
-  'Node.js',
-  'PostgreSQL',
-  'AI integration',
 ]
 
 export const pillars: {
@@ -92,6 +96,17 @@ export const pillars: {
   summary: string
   points: string[]
 }[] = [
+  {
+    icon: 'code',
+    title: 'Software engineering',
+    summary: 'Full stack apps built, deployed and kept running.',
+    points: [
+      'React, Next.js, Node.js and Django',
+      'PostgreSQL, Prisma and Supabase',
+      'Payments, SMS and AI integrations',
+      'Deploying to Vercel, Netlify and Cloudflare',
+    ],
+  },
   {
     icon: 'headset',
     title: 'Help desk',
@@ -125,17 +140,6 @@ export const pillars: {
       'How-to guides and new-user onboarding',
     ],
   },
-  {
-    icon: 'code',
-    title: 'Software engineering',
-    summary: 'Full stack apps built, deployed and kept running.',
-    points: [
-      'React, TypeScript and Node.js',
-      'REST APIs and PostgreSQL / MySQL',
-      'Authentication and role-based access',
-      'Deploying to Vercel and Netlify',
-    ],
-  },
 ]
 
 export const engineeringAreas: {
@@ -149,49 +153,65 @@ export const engineeringAreas: {
     icon: 'sparkles',
     title: 'AI integration',
     description:
-      'Adding AI features to real products, from AI-assisted safety checks to data-driven scoring, with a person always able to review the result.',
-    tags: ['AI APIs', 'Python', 'Data-driven scoring', 'Human review'],
-    proof: 'MediPrescribe · AI Credit Scoring',
+      'Adding AI to real products: an AI symptom checker, AI-assisted prescription checks and data-driven scoring, with a person able to review the result.',
+    tags: ['Gemini API', 'AI symptom triage', 'Python', 'Human review'],
+    proof: 'MediCrest · MediPrescribe · AI Credit Scoring',
   },
   {
     icon: 'code',
     title: 'Full stack web apps',
     description:
-      'Responsive front ends in React and TypeScript, backed by Node.js services and REST APIs.',
-    tags: ['React.js', 'TypeScript', 'Node.js', 'REST APIs'],
-    proof: 'MediPrescribe · CrestMart · Agrotek19',
+      'Responsive front ends in React and Next.js, backed by Node.js, Django REST and serverless APIs.',
+    tags: ['React 19', 'TypeScript', 'Next.js 15', 'Node.js', 'Django REST'],
+    proof: 'MediCrest · Crestline SmartHR · ARGOM Group',
   },
   {
     icon: 'database',
     title: 'Data & databases',
     description:
-      'Designing schemas, writing SQL and modelling data so applications stay fast and reports stay accurate.',
-    tags: ['PostgreSQL', 'MySQL', 'Data modelling', 'SQL'],
-    proof: 'AI Credit Scoring · MediPrescribe',
+      'Schemas, migrations and SQL for apps that handle money and records, from payroll runs to patient histories.',
+    tags: ['PostgreSQL', 'Prisma', 'Knex', 'Supabase', 'SQL'],
+    proof: 'Crestline SmartHR · MediCrest · AfriGenius',
   },
   {
     icon: 'shield',
     title: 'Security & access',
     description:
-      'Sign-in, role-based permissions and audit trails, so the right people see the right data.',
-    tags: ['JWT authentication', 'Role-based access', 'Audit trails'],
-    proof: 'MediPrescribe & MediScribe',
+      'Role-based permissions, row-level security, encrypted fields, two-step verification and audit trails.',
+    tags: ['RBAC', 'Row Level Security', 'JWT & sessions', 'Audit logs'],
+    proof: 'SmartHR · AfriGenius portal · ARGOM admin',
+  },
+  {
+    icon: 'plug',
+    title: 'Payments & integrations',
+    description:
+      'Connecting apps to the services businesses run on: mobile money, SMS, email and real-time updates.',
+    tags: ['Paynow · EcoCash', "Africa's Talking SMS", 'Resend email', 'Socket.io'],
+    proof: 'MediCrest · CrestMart',
+  },
+  {
+    icon: 'phone',
+    title: 'Mobile & PWA',
+    description:
+      'The same React code shipped as Android and iOS apps, plus installable web apps that work on any phone.',
+    tags: ['Capacitor', 'PWA', 'Flutter', 'Java', 'C#'],
+    proof: 'MediCrest apps · SmartHR PWA',
   },
   {
     icon: 'cloud',
     title: 'Deployment & hosting',
     description:
-      'Shipping to the web and keeping it running: builds, environments, domains and DNS.',
-    tags: ['Vercel', 'Netlify', 'DNS & domains', 'Git & GitHub'],
-    proof: 'Crestline Systems · this portfolio',
+      'Shipping to production and keeping it running: builds, environments, domains, DNS and tunnels.',
+    tags: ['Vercel', 'Netlify', 'Cloudflare', 'Docker', 'DNS & domains'],
+    proof: 'SmartHR · newdreamglass.co.zw · this portfolio',
   },
   {
-    icon: 'phone',
-    title: 'Mobile & more languages',
+    icon: 'cpu',
+    title: 'Robotics & embedded',
     description:
-      'Beyond the web stack, I also work in Flutter for mobile and in Java, C# and Python.',
-    tags: ['Flutter', 'Java', 'C#', 'Python'],
-    proof: 'BSc Software Engineering coursework',
+      'Arduino and ESP32 robots with sensors, motor drivers, servos and RFID, programmed in C/C++.',
+    tags: ['Arduino', 'ESP32', 'C/C++', 'Sensors', 'Motor drivers'],
+    proof: 'AfriGenius robotics lab',
   },
 ]
 
@@ -233,6 +253,70 @@ export const aiSupportUses = [
   'Smart triage & routing',
   'Knowledge-base search',
   'Draft how-to guides',
+]
+
+export type Robot = {
+  title: string
+  description: string
+  tech: string[]
+  image?: string
+  imageAlt?: string
+  /** Text shown on a drawn LCD screen when there is no photo yet. */
+  lcd?: [string, string]
+}
+
+export const robots: Robot[] = [
+  {
+    // Drop the photo at public/robotics/area-monitor.jpg and add
+    // image + imageAlt here to show it instead of the drawn LCD.
+    lcd: ['Area is Empty', ' '],
+    title: 'Area monitor with a servo gate',
+    description:
+      'Watches a space and reports on a 16×2 LCD whether it’s empty or occupied. A green or red LED and a buzzer signal the change, and a servo moves the gate.',
+    tech: ['Arduino Uno', 'I2C 16×2 LCD', 'SG90 servo', 'Buzzer', 'LEDs', 'Breadboard'],
+  },
+  {
+    image: '/robotics/rover-rfid.jpg',
+    imageAlt:
+      'Mecanum-wheel robot with an RFID-RC522 reader and a blue LCD reading System Locked, Scan RFID/PIN',
+    title: 'Rover with a card lock',
+    description:
+      'It won’t move until you tap the right RFID card or type the PIN. Mecanum wheels let it drive sideways and turn on the spot.',
+    tech: ['Arduino', 'RFID-RC522', '16×2 LCD', 'L298N driver', 'Mecanum wheels'],
+  },
+  {
+    image: '/robotics/robot-ultrasonic.jpg',
+    imageAlt: 'Two orange four-wheel robots with ultrasonic sensors mounted on servo motors',
+    title: 'Obstacle-avoiding robot',
+    description:
+      'An ultrasonic sensor on a servo looks left and right, and the robot drives whichever way is clear.',
+    tech: ['Arduino Uno', 'HC-SR04 sensor', 'SG90 servo', '4 gear motors'],
+  },
+  {
+    image: '/robotics/robot-camera-bots.jpg',
+    imageAlt: 'Two orange robot cars next to their red and black wireless gamepads',
+    title: 'Gamepad robot cars',
+    description:
+      'The first build for new learners: assemble the 4WD car, wire the motors and drive it with a wireless gamepad.',
+    tech: ['4WD chassis', 'Wireless gamepad', 'Motor driver', 'Li-ion pack'],
+  },
+]
+
+export const roboticsSkills = [
+  'Arduino (C/C++)',
+  'ESP32',
+  'Ultrasonic & RFID sensors',
+  'Motor drivers & servos',
+  'Mecanum drive',
+  'Wireless control',
+  'IoT farm sensors',
+  'Teaching & curriculum',
+]
+
+export const roboticsFacts = [
+  { value: '6', label: 'Programmes' },
+  { value: '27', label: 'Lessons in the portal' },
+  { value: '4', label: 'Competitions' },
 ]
 
 export const supportAreas = [
@@ -363,6 +447,52 @@ export const remoteNotes = [
 
 export const skills = [
   {
+    title: 'Software engineering',
+    description: 'Building, deploying and supporting full stack applications.',
+    items: [
+      'TypeScript',
+      'JavaScript',
+      'React 19',
+      'Next.js 15',
+      'Node.js & Express',
+      'Python & Django REST',
+      'REST APIs',
+      'AI API integration',
+      'Tailwind CSS',
+      'Capacitor & PWA',
+      'Java',
+      'C#',
+      'Flutter',
+      'Testing',
+      'Deployment',
+    ],
+  },
+  {
+    title: 'Databases & data',
+    description: 'Designing, querying and protecting structured data.',
+    items: [
+      'PostgreSQL',
+      'MySQL',
+      'Supabase',
+      'Prisma',
+      'Knex migrations',
+      'Row Level Security',
+      'Data modelling',
+    ],
+  },
+  {
+    title: 'Robotics & electronics',
+    description: 'Hands-on builds with microcontrollers and sensors.',
+    items: [
+      'Arduino (C/C++)',
+      'ESP32',
+      'Ultrasonic & RFID sensors',
+      'Motor drivers & servos',
+      'IoT sensors',
+      'Circuit wiring',
+    ],
+  },
+  {
     title: 'Help desk & end-user support',
     description: 'Day-to-day support that keeps people productive.',
     items: [
@@ -408,29 +538,8 @@ export const skills = [
       'Access control',
       'Firewall fundamentals',
       'Antivirus tools',
+      'Cloudflare DNS & tunnels',
     ],
-  },
-  {
-    title: 'Software engineering',
-    description: 'Building, deploying and supporting full stack web applications.',
-    items: [
-      'AI API integration',
-      'JavaScript',
-      'TypeScript',
-      'React.js',
-      'Node.js',
-      'REST APIs',
-      'Python',
-      'Java',
-      'C#',
-      'Flutter',
-      'Deployment',
-    ],
-  },
-  {
-    title: 'Databases & data',
-    description: 'Reading, querying and maintaining structured data.',
-    items: ['PostgreSQL', 'MySQL', 'SQL queries', 'Database design', 'Data modelling'],
   },
   {
     title: 'Ways of working',
@@ -447,6 +556,73 @@ export const skills = [
 ]
 
 export const projects: Project[] = [
+  {
+    name: 'MediCrest & MediFind',
+    type: 'Telemedicine & online pharmacy',
+    category: 'app',
+    description:
+      'Video consultations, safe e-prescribing with interaction, allergy and dose checks, an AI symptom checker and MediFind, an online pharmacy with stock, prices and delivery. Patients pay with EcoCash through Paynow, and it ships as Android and iOS apps.',
+    stack: ['React 19', 'Express', 'PostgreSQL', 'Socket.io', 'Paynow', 'Gemini AI', 'Capacitor'],
+    link: 'https://medicrest.vercel.app',
+    linkLabel: 'Live demo',
+    image: '/projects/medicrest.jpg',
+    imageAlt: 'Screenshot of the MediCrest home page: See a doctor today, from anywhere in Zimbabwe',
+    note: 'Live demo',
+    ai: true,
+    featured: true,
+  },
+  {
+    name: 'Crestline SmartHR',
+    type: 'HR & payroll SaaS',
+    category: 'app',
+    description:
+      'Multi-company HR and payroll for Zimbabwe: employees, leave, attendance, loans and expense claims, with a payroll engine for PAYE, AIDS Levy and NSSA in USD and ZiG, PDF payslips and approval workflows. In production on its own domain.',
+    stack: ['React 18', 'TypeScript', 'Django 5', 'DRF', 'PostgreSQL', 'Celery', 'PWA'],
+    link: 'https://hr.crestlinesystems.co.zw',
+    linkLabel: 'Visit app',
+    image: '/projects/smarthr.jpg',
+    imageAlt: 'Screenshot of Crestline SmartHR: Simplify HR. Get Payroll Right. with a sample payslip',
+    note: 'In production',
+    featured: true,
+  },
+  {
+    name: 'AfriGenius STEM Academy',
+    type: 'Robotics academy platform',
+    category: 'app',
+    description:
+      'Public website plus a portal with a workspace for each role: students, coaches, school leads and admins. It handles registers, attendance, fee payments, expenses with receipts, weekly reports, lessons, certificates with public verification, and a kit shop.',
+    stack: ['React 19', 'TypeScript', 'Supabase', 'PostgreSQL RLS', 'Storage'],
+    link: 'https://afrigenus.vercel.app',
+    linkLabel: 'Visit site',
+    image: '/projects/afrigenius-app.jpg',
+    imageAlt: 'Screenshot of the AfriGenius site: Robotics and coding lessons where kids build the robot themselves',
+    note: 'Live platform',
+    featured: true,
+  },
+  {
+    name: 'ARGOM Group',
+    type: 'Corporate site & admin dashboard',
+    category: 'website',
+    description:
+      'Corporate platform for a group with minerals, agriculture and schools divisions: public site, careers with CV uploads, enquiry and farm-planning forms, and a role-based admin dashboard with server-side permission checks.',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Zod'],
+    link: 'https://argom-group.vercel.app',
+    linkLabel: 'Visit site',
+    image: '/projects/argom.jpg',
+    imageAlt: 'Screenshot of the ARGOM Group home page: Building Industries. Shaping Generations.',
+    note: 'Live website',
+  },
+  {
+    name: 'Zimbabwe Youth Pathways',
+    type: 'Skills & jobs platform',
+    category: 'app',
+    description:
+      'Connects young Zimbabweans with training, verified Skills Passports and real work opportunities, with separate accounts for young people, employers and training providers, skills assessments and email sign-in codes.',
+    stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'Auth', 'Realtime'],
+    image: '/projects/youth-pathways.jpg',
+    imageAlt: 'Screenshot of Zimbabwe Youth Pathways: Your Skills. Real Opportunities.',
+    note: 'Built · launching soon',
+  },
   {
     name: 'MediPrescribe & MediScribe',
     type: 'Healthcare platforms',
@@ -469,25 +645,12 @@ export const projects: Project[] = [
     category: 'website',
     description:
       'A Zimbabwe-focused software and IT services website covering business applications, web development, AI, networking and support services.',
-    stack: ['Next.js', 'Vercel', 'DNS & domains'],
+    stack: ['Next.js', 'Vercel', 'Cloudflare DNS'],
     link: 'https://crestlinesystems.co.zw',
     linkLabel: 'Visit site',
     image: '/projects/crestline-site.png',
     imageAlt: 'Crestline Systems website preview',
     note: 'Live website',
-  },
-  {
-    name: 'GreenToken',
-    type: 'Environmental technology',
-    category: 'app',
-    description:
-      'A carbon credit platform for issuing and tracking credits, with reporting for environmental impact analytics.',
-    stack: ['React.js', 'Node.js'],
-    link: 'https://apexmountaintechnologies.netlify.app',
-    linkLabel: 'Live demo',
-    image: '/projects/greentoken-live.png',
-    imageAlt: 'Screenshot of the GreenToken sign-in page',
-    note: 'Live demo',
   },
   {
     name: 'AI-Based Credit Scoring System',
@@ -502,6 +665,19 @@ export const projects: Project[] = [
     imageAlt: 'Screenshot of the Pamoja AI credit scoring dashboard',
     note: 'Live demo',
     ai: true,
+  },
+  {
+    name: 'GreenToken',
+    type: 'Environmental technology',
+    category: 'app',
+    description:
+      'A carbon credit platform for issuing and tracking credits, with reporting for environmental impact analytics.',
+    stack: ['React.js', 'Node.js'],
+    link: 'https://apexmountaintechnologies.netlify.app',
+    linkLabel: 'Live demo',
+    image: '/projects/greentoken-live.png',
+    imageAlt: 'Screenshot of the GreenToken sign-in page',
+    note: 'Live demo',
   },
   {
     name: 'CrestMart',
@@ -543,33 +719,20 @@ export const projects: Project[] = [
     note: 'Featured on Crestline Systems',
   },
   {
-    name: 'AfriGenius STEM Academy',
-    type: 'Education platform',
-    category: 'website',
-    description:
-      'A STEM academy website and learning portal focused on coding, robotics, AI and hands-on learning.',
-    stack: ['Web development', 'Education technology'],
-    link: 'https://crestlinesystems.co.zw/afrigenius',
-    linkLabel: 'View project',
-    image: '/projects/afrigenius.jpg',
-    imageAlt: 'Screenshot of the AfriGenius STEM Academy website',
-    note: 'Featured on Crestline Systems',
-  },
-  {
     name: 'New Dream Glass & Aluminium',
     type: 'Business website',
     category: 'website',
     description:
-      'A live website for a glass and aluminium business, showcasing entrance doors, windows, shopfronts and partition work.',
-    stack: ['Business website', 'Responsive design'],
-    link: 'https://dreams-zeta-six.vercel.app/',
+      'A live website for a glass and aluminium business on its own domain, showcasing entrance doors, windows, shopfronts and partition work, with quote requests.',
+    stack: ['React', 'Vite', 'Custom domain & DNS'],
+    link: 'https://newdreamglass.co.zw',
     linkLabel: 'Visit site',
-    image: '/projects/new-dream-live.png',
+    image: '/projects/new-dream-site.jpg',
     imageAlt: 'Screenshot of the New Dream Glass & Aluminium website',
     note: 'Live website',
   },
   {
-    // The live domain currently returns 404, so the card has no outbound link.
+    // The live domain returned 404 when last checked, so the card has no outbound link.
     name: 'Titfaz Construction',
     type: 'Construction website',
     category: 'website',
@@ -584,21 +747,38 @@ export const projects: Project[] = [
 
 export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: 'all', label: 'All work' },
-  { id: 'ai', label: 'AI-powered' },
   { id: 'app', label: 'Applications' },
-  { id: 'website', label: 'Business websites' },
+  { id: 'ai', label: 'AI-powered' },
+  { id: 'website', label: 'Websites' },
 ]
 
-export const roles = [
-  'Remote help desk / service desk analyst',
-  'IT support technician',
-  'Client services & customer support',
-  'Technical support specialist',
-  'Microsoft 365 support',
-  'Desktop & end-user support',
-  'Junior systems or network support',
-  'Junior software / full stack developer',
-  'Freelance website maintenance & fixes',
+export const roleGroups = [
+  {
+    title: 'Software engineering',
+    roles: [
+      'Remote software engineer',
+      'Full stack developer (React / Node / Django)',
+      'Frontend developer (React, Next.js)',
+      'AI integration developer',
+      'Technical support engineer for SaaS apps',
+      'Freelance web apps, websites & maintenance',
+    ],
+  },
+  {
+    title: 'IT support & client services',
+    roles: [
+      'Remote help desk / service desk analyst',
+      'IT support technician',
+      'Client services & customer support',
+      'Technical support specialist',
+      'Microsoft 365 & desktop support',
+      'Junior systems or network support',
+    ],
+  },
+  {
+    title: 'Robotics & STEM',
+    roles: ['Online robotics & coding instructor', 'STEM curriculum & EdTech developer'],
+  },
 ]
 
 export const coursework = [

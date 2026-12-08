@@ -1246,7 +1246,7 @@ h2 {
 
 .engineering-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1716,8 +1716,153 @@ h2 {
   line-height: 1.65;
 }
 
+/* ---------- Robotics ---------- */
+
+.robotics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 20px;
+}
+
+.robot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.robot-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.robot-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.robot-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.robot-card:hover .robot-media img {
+  transform: scale(1.04);
+}
+
+.robot-lcd {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 6%), transparent 55%),
+    #0f3d2a;
+}
+
+.robot-lcd span {
+  display: block;
+  width: 16ch;
+  padding: 2px 10px;
+  background: #2f6fed;
+  color: #e6f0ff;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 6px rgb(200 225 255 / 70%);
+  white-space: pre;
+}
+
+.robot-lcd span:first-child {
+  border-radius: 6px 6px 0 0;
+  padding-top: 12px;
+}
+
+.robot-lcd span:last-child {
+  border-radius: 0 0 6px 6px;
+  padding-bottom: 12px;
+}
+
+.robot-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+
+.robot-content h3,
+.robotics-panel h3 {
+  margin: 0;
+}
+
+.robot-content p,
+.robotics-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.robot-content .tag-list {
+  margin-top: auto;
+}
+
+.robotics-panel {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  background: var(--surface);
+}
+
+.robotics-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.robotics-facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--accent-soft);
+}
+
+.robotics-facts dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.robotics-facts dd {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
 /* ---------- Roles ---------- */
 
+.role-groups {
+  display: grid;
+  gap: 28px;
+}
+
+.role-group h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
 .role-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2004,6 +2149,14 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .robotics-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .robotics-panel {
+    position: static;
+  }
+
   .ai-grid {
     grid-template-columns: 1fr;
   }
@@ -2143,6 +2296,7 @@ h2 {
   .pillar-grid,
   .support-grid,
   .engineering-grid,
+  .robot-grid,
   .ticket-flow,
   .remote-notes,
   .project-grid,
