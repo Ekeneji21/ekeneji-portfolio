@@ -109,15 +109,12 @@ export type Robot = {
   tech: string[]
   image?: string
   imageAlt?: string
-  /** Text shown on a drawn LCD screen when there is no photo yet. */
-  lcd?: [string, string]
 }
 
 export const robots: Robot[] = [
   {
-    // Drop the photo at public/robotics/area-monitor.jpg and add
-    // image + imageAlt here to show it instead of the drawn LCD.
-    lcd: ['Area is Empty', ' '],
+    // No photo yet: shown as a text card. Save the photo to
+    // public/robotics/area-monitor.jpg and add image + imageAlt to move it into the grid.
     title: 'Area monitor with a servo gate',
     description:
       'Watches a space and reports on a 16×2 LCD whether it’s empty or occupied. A green or red LED and a buzzer signal the change, and a servo moves the gate.',

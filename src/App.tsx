@@ -31,6 +31,9 @@ const harareTime = new Intl.DateTimeFormat('en-GB', {
 
 const featuredProjects = projects.filter((project) => project.featured)
 const otherProjects = projects.filter((project) => !project.featured)
+// Builds without a photo get a text card instead of an empty image box.
+const photoRobots = robots.filter((robot) => robot.image)
+const textRobots = robots.filter((robot) => !robot.image)
 
 function matchesFilter(project: Project, filter: ProjectFilter) {
   return filter === 'all' || project.category === filter
@@ -517,17 +520,10 @@ function App() {
               title="Robotics and embedded systems"
             />
             <div className="robot-grid">
-              {robots.map((robot) => (
+              {photoRobots.map((robot) => (
                 <article className="robot-card" key={robot.title}>
                   <div className="robot-media">
-                    {robot.image ? (
-                      <img alt={robot.imageAlt ?? robot.title} loading="lazy" src={robot.image} />
-                    ) : (
-                      <div aria-label={`LCD reading: ${robot.lcd?.[0]}`} className="robot-lcd" role="img">
-                        <span>{robot.lcd?.[0]}</span>
-                        <span>{robot.lcd?.[1]}</span>
-                      </div>
-                    )}
+                    <img alt={robot.imageAlt ?? robot.title} loading="lazy" src={robot.image} />
                   </div>
                   <div className="robot-body">
                     <h3>{robot.title}</h3>
@@ -537,7 +533,20 @@ function App() {
                 </article>
               ))}
             </div>
+            {textRobots.map((robot) => (
+              <article className="robot-wide" key={robot.title}>
+                <h3>{robot.title}</h3>
+                <p>{robot.description}</p>
+                <p className="stack">{robot.tech.join(' · ')}</p>
+              </article>
+            ))}
             <div className="academy">
+              <img
+                alt="Four orange robot cars built by learners, two with ultrasonic sensors and two with wireless gamepads, on a shelf"
+                className="academy-photo"
+                loading="lazy"
+                src="/robotics/robot-fleet.jpg"
+              />
               <div>
                 <h3>AfriGenius STEM Academy</h3>
                 <p>

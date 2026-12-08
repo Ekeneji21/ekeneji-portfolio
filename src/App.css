@@ -616,7 +616,7 @@ p {
 
 .robot-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -633,38 +633,30 @@ p {
   font-size: 15px;
 }
 
-.robot-lcd {
+.robot-wide {
   display: grid;
-  height: 100%;
-  place-content: center;
-  background: #2b3138;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 8px 24px;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  background: var(--surface);
 }
 
-.robot-lcd span {
-  display: block;
-  width: 16ch;
-  min-height: 1.6em;
-  padding: 0 10px;
-  color: #e9f1fb;
-  background: #2d5f9e;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 17px;
-  letter-spacing: 0.06em;
-  line-height: 1.6;
-  white-space: pre;
+.robot-wide h3 {
+  grid-row: span 2;
 }
 
-.robot-lcd span:first-child {
-  padding-top: 8px;
+.robot-wide p {
+  margin: 0;
+  color: var(--muted);
 }
-
-.robot-lcd span:last-child {
-  padding-bottom: 8px;
-}
-
 .academy {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   gap: 20px 48px;
   margin-top: 28px;
   border: 1px solid var(--line);
@@ -683,10 +675,20 @@ p {
   color: var(--muted);
 }
 
+.academy-photo {
+  display: block;
+  grid-row: span 3;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center 8%;
+}
+
 .academy-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-self: center;
   margin: 0;
 }
 
@@ -709,7 +711,6 @@ p {
 }
 
 .academy-skills {
-  grid-column: 1 / -1;
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
@@ -1226,6 +1227,7 @@ p {
   }
 
   .support-row,
+  .robot-wide,
   .skills-table div {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -1237,6 +1239,16 @@ p {
 
   .academy-facts dd {
     font-size: 28px;
+  }
+
+  .robot-wide h3 {
+    grid-row: auto;
+  }
+
+  .academy-photo {
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
 
   .contact-methods div {
