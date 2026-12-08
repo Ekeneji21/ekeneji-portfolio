@@ -13,30 +13,12 @@ export type Project = {
   repoLabel?: string
   image?: string
   imageAlt?: string
-  ai?: boolean
   featured?: boolean
 }
 
-export type ProjectFilter = 'all' | ProjectCategory | 'ai'
+export type ProjectFilter = 'all' | ProjectCategory
 
-export type IconName =
-  | 'arrow'
-  | 'check'
-  | 'chat'
-  | 'clock'
-  | 'cloud'
-  | 'code'
-  | 'copy'
-  | 'cpu'
-  | 'database'
-  | 'headset'
-  | 'monitor'
-  | 'moon'
-  | 'phone'
-  | 'plug'
-  | 'shield'
-  | 'sparkles'
-  | 'sun'
+export type IconName = 'arrow' | 'check' | 'copy' | 'moon' | 'sun'
 
 export const contact = {
   email: 'gomoekeneji@gmail.com',
@@ -50,115 +32,20 @@ export const contact = {
 
 export const navLinks = [
   { id: 'about', label: 'About' },
-  { id: 'engineering', label: 'Engineering' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'robotics', label: 'Robotics' },
-  { id: 'services', label: 'IT support' },
-  { id: 'roles', label: 'Roles' },
-]
-
-export const heroRoles = [
-  'software engineer',
-  'full stack developer',
-  'IT support technician',
-  'help desk analyst',
-  'client services specialist',
-]
-
-export const heroHighlights = [
-  { title: 'Software engineer', detail: 'React · Node · Django · Next.js' },
-  { title: 'AI & robotics', detail: 'Gemini API · Arduino · ESP32' },
-  { title: 'IT support', detail: 'Help desk · M365 · UTC+2' },
-]
-
-export const tools = [
-  'React & TypeScript',
-  'Next.js',
-  'Node.js',
-  'Django',
-  'PostgreSQL',
-  'Supabase',
-  'AI integration',
-  'Arduino & ESP32',
-  'Microsoft 365',
-  'Windows 10 / 11',
-  'Active Directory',
-  'Microsoft Teams',
-  'Ubuntu Linux',
-  'Remote desktop',
-  'TCP/IP & LAN',
-  'Backup & recovery',
-]
-
-export const pillars: {
-  icon: IconName
-  title: string
-  summary: string
-  points: string[]
-}[] = [
-  {
-    icon: 'code',
-    title: 'Software engineering',
-    summary: 'Full stack apps built, deployed and kept running.',
-    points: [
-      'React, Next.js, Node.js and Django',
-      'PostgreSQL, Prisma and Supabase',
-      'Payments, SMS and AI integrations',
-      'Deploying to Vercel, Netlify and Cloudflare',
-    ],
-  },
-  {
-    icon: 'headset',
-    title: 'Help desk',
-    summary: 'First-line support that keeps the queue moving.',
-    points: [
-      'Log, triage and prioritise tickets',
-      'Password resets and account unlocks',
-      'Remote desktop troubleshooting',
-      'Escalate with complete, clear notes',
-    ],
-  },
-  {
-    icon: 'monitor',
-    title: 'IT support',
-    summary: 'Hands-on fixes across devices, networks and Microsoft 365.',
-    points: [
-      'Windows 10 / 11 and Ubuntu desktops',
-      'Outlook, Teams and SharePoint issues',
-      'Active Directory and access control',
-      'Wi-Fi, LAN and printer faults',
-    ],
-  },
-  {
-    icon: 'chat',
-    title: 'Client services',
-    summary: 'Friendly, patient support people are glad they got.',
-    points: [
-      'Explanations without the jargon',
-      'Clear expectations and regular updates',
-      'Calm with frustrated or urgent users',
-      'How-to guides and new-user onboarding',
-    ],
-  },
+  { id: 'support', label: 'IT support' },
+  { id: 'skills', label: 'Skills' },
 ]
 
 export const engineeringAreas: {
-  icon: IconName
   title: string
   description: string
   tags: string[]
   proof: string
 }[] = [
   {
-    icon: 'sparkles',
-    title: 'AI integration',
-    description:
-      'Adding AI to real products: an AI symptom checker, AI-assisted prescription checks and data-driven scoring, with a person able to review the result.',
-    tags: ['Gemini API', 'AI symptom triage', 'Python', 'Human review'],
-    proof: 'MediCrest · MediPrescribe · AI Credit Scoring',
-  },
-  {
-    icon: 'code',
     title: 'Full stack web apps',
     description:
       'Responsive front ends in React and Next.js, backed by Node.js, Django REST and serverless APIs.',
@@ -166,7 +53,6 @@ export const engineeringAreas: {
     proof: 'MediCrest · Crestline SmartHR · ARGOM Group',
   },
   {
-    icon: 'database',
     title: 'Data & databases',
     description:
       'Schemas, migrations and SQL for apps that handle money and records, from payroll runs to patient histories.',
@@ -174,7 +60,6 @@ export const engineeringAreas: {
     proof: 'Crestline SmartHR · MediCrest · AfriGenius',
   },
   {
-    icon: 'shield',
     title: 'Security & access',
     description:
       'Role-based permissions, row-level security, encrypted fields, two-step verification and audit trails.',
@@ -182,7 +67,6 @@ export const engineeringAreas: {
     proof: 'SmartHR · AfriGenius portal · ARGOM admin',
   },
   {
-    icon: 'plug',
     title: 'Payments & integrations',
     description:
       'Connecting apps to the services businesses run on: mobile money, SMS, email and real-time updates.',
@@ -190,7 +74,13 @@ export const engineeringAreas: {
     proof: 'MediCrest · CrestMart',
   },
   {
-    icon: 'phone',
+    title: 'AI features',
+    description:
+      'Practical AI inside real products, such as symptom triage and prescription checks, always with a person able to review the result.',
+    tags: ['Gemini API', 'Python', 'Human review'],
+    proof: 'MediCrest · MediPrescribe · Credit Scoring',
+  },
+  {
     title: 'Mobile & PWA',
     description:
       'The same React code shipped as Android and iOS apps, plus installable web apps that work on any phone.',
@@ -198,7 +88,6 @@ export const engineeringAreas: {
     proof: 'MediCrest apps · SmartHR PWA',
   },
   {
-    icon: 'cloud',
     title: 'Deployment & hosting',
     description:
       'Shipping to production and keeping it running: builds, environments, domains, DNS and tunnels.',
@@ -206,53 +95,12 @@ export const engineeringAreas: {
     proof: 'SmartHR · newdreamglass.co.zw · this portfolio',
   },
   {
-    icon: 'cpu',
     title: 'Robotics & embedded',
     description:
       'Arduino and ESP32 robots with sensors, motor drivers, servos and RFID, programmed in C/C++.',
     tags: ['Arduino', 'ESP32', 'C/C++', 'Sensors', 'Motor drivers'],
     proof: 'AfriGenius robotics lab',
   },
-]
-
-export const aiCodeSample = `// Illustrative example: AI assists, a person decides
-async function checkPrescription(rx: Prescription) {
-  const result = await ai.analyse({
-    task: 'drug-interaction-check',
-    medicines: rx.medicines,
-  })
-
-  return {
-    warnings: result.warnings,
-    // Low confidence? Route to a clinician first.
-    needsReview: result.confidence < 0.9,
-  }
-}`
-
-export const aiPrinciples = [
-  {
-    title: 'AI assists, people decide',
-    description:
-      'AI drafts, flags and suggests. A person reviews anything that affects a user, patient or customer.',
-  },
-  {
-    title: 'Private data stays private',
-    description:
-      'Only the data a feature truly needs is sent to an AI service, and never passwords or personal records.',
-  },
-  {
-    title: 'Test it like any other code',
-    description:
-      'Check AI output against real cases, be honest about confidence and fall back gracefully when unsure.',
-  },
-]
-
-export const aiSupportUses = [
-  'Ticket summaries',
-  'Suggested replies',
-  'Smart triage & routing',
-  'Knowledge-base search',
-  'Draft how-to guides',
 ]
 
 export type Robot = {
@@ -385,23 +233,6 @@ export const servicePrinciples = [
     description:
       'Check the fix really worked, then write it up so the same problem is quicker next time.',
   },
-]
-
-export const sampleChat: { from: 'user' | 'me' | 'system'; text: string }[] = [
-  {
-    from: 'user',
-    text: 'Outlook keeps asking for my password and I have a client call in 10 minutes 😩',
-  },
-  {
-    from: 'me',
-    text: 'Let’s get you sorted before that call. Can you join Teams from your browser for now?',
-  },
-  { from: 'user', text: 'Yes, that works.' },
-  {
-    from: 'me',
-    text: 'Great. I’ll clear your saved Office sign-in and reconnect your account. About 3 minutes, and I’ll stay with you until it works.',
-  },
-  { from: 'system', text: 'Resolved · user confirmed · how-to guide updated' },
 ]
 
 export const ticketSteps = [
@@ -568,7 +399,6 @@ export const projects: Project[] = [
     image: '/projects/medicrest.jpg',
     imageAlt: 'Screenshot of the MediCrest home page: See a doctor today, from anywhere in Zimbabwe',
     note: 'Live demo',
-    ai: true,
     featured: true,
   },
   {
@@ -637,7 +467,6 @@ export const projects: Project[] = [
     image: '/projects/mediprescribe.jpg',
     imageAlt: 'Screenshot of the MediPrescribe patient dashboard',
     note: 'Live demo',
-    ai: true,
   },
   {
     name: 'Crestline Systems',
@@ -664,7 +493,6 @@ export const projects: Project[] = [
     image: '/projects/credit-scoring-live.png',
     imageAlt: 'Screenshot of the Pamoja AI credit scoring dashboard',
     note: 'Live demo',
-    ai: true,
   },
   {
     name: 'GreenToken',
@@ -690,19 +518,6 @@ export const projects: Project[] = [
     repoLabel: 'GitHub',
     image: '/projects/crestmart-live.png',
     imageAlt: 'Screenshot of the CrestMart storefront',
-    note: 'Open source',
-  },
-  {
-    name: 'Agrotek19',
-    type: 'Agriculture dashboard',
-    category: 'app',
-    description:
-      'A React and TypeScript application with farm, advisory, alerts, weather, marketplace and disease-detection screens, plus an API service module.',
-    stack: ['React', 'TypeScript', 'API integration'],
-    repo: 'https://github.com/Ekeneji21/Agrotek19',
-    repoLabel: 'GitHub',
-    image: '/projects/agrotek-live.png',
-    imageAlt: 'Screenshot of the AgriSense dashboard from Agrotek19',
     note: 'Open source',
   },
   {
@@ -748,7 +563,6 @@ export const projects: Project[] = [
 export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: 'all', label: 'All work' },
   { id: 'app', label: 'Applications' },
-  { id: 'ai', label: 'AI-powered' },
   { id: 'website', label: 'Websites' },
 ]
 
